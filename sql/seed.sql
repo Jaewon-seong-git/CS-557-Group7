@@ -32,14 +32,14 @@ INSERT INTO `User` (email, password_hash, name, phone, role)
 VALUES
 (
     'admin@example.com',
-    'pbkdf2-sha256$210000$OKrgWOAfmDKiIJS5AJwI8Q==$PIWrnoZuPPv4baL4U6Z5UHqcM/MjAdyI/s9p2Soycwg=',
+    'pbkdf2-sha256$210000$2gJDLMAoH2eY+B0F0SKYag==$w91MarmEo2dOz94+Y5iJtN+1kqKU9LgVcmslzDu48YM=',
     'Demo Admin',
     NULL,
     'ADMIN'
 ),
 (
     'guest@example.com',
-    'pbkdf2-sha256$210000$bqDT0xEisYWTW0jVh9HE6A==$5GCR7nC6ff07gMr+3X0IjG9ygHO0jnI4l1v3m2WpsQw=',
+    'pbkdf2-sha256$210000$IdBX3N5DXJgjncEAe5qQvw==$Qnkn0zL4qtMGfCAtaXeLuZFNyeKiQF6CFHoSVe7XAr0=',
     'Demo Guest',
     NULL,
     'GUEST'
