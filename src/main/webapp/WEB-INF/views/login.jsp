@@ -8,6 +8,10 @@
 <body>
     <h2>Hotel Reservation System Login</h2>
 
+    <% if ("1".equals(request.getParameter("registered"))) { %>
+        <p style="color: green;">Registration complete! Please log in.</p>
+    <% } %>
+
     <% if (request.getAttribute("errorMessage") != null) { %>
         <p style="color: red;"><%= request.getAttribute("errorMessage") %></p>
     <% } %>
@@ -25,5 +29,9 @@
             <button type="submit">Login</button>
         </div>
     </form>
+
+    <p style="margin-top: 16px;">
+        Don't have an account? <a href="${pageContext.request.contextPath}/register">Register here</a>
+    </p>
 </body>
 </html>
