@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Hotel Reservation System - Register</title>
-</head>
-<body>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+</head><body>
     <h2>Guest Registration</h2>
 
     <% if (request.getAttribute("errorMessage") != null) { %>
