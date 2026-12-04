@@ -46,3 +46,11 @@ Keep `.project`, `.classpath`, and `.settings` in Git so teammates get the same 
 ## Team contribution flow
 
 Use one branch per role/task and open a pull request to `main`. Before changing a shared DB column, route, session key, or procedure signature, update `docs/PROJECT_RULES.md` and notify the affected role owners.
+
+## Demo Credentials
+- **Admin:** `admin@example.com` / `admin1234`
+- **Guest:** `guest@example.com` / `guest1234`
+
+## Deployment Notes
+- Place `mysql-connector-j` (`.jar`) inside Tomcat's `lib/` directory before starting the server.
+- Access the app at `http://localhost:8080/HotelReservationSystem/login`.
