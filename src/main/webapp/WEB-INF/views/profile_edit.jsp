@@ -28,6 +28,8 @@
             request.getContextPath() + "/guest/profile");
     String logoutUrl = response.encodeURL(
             request.getContextPath() + "/logout");
+    String dashboardUrl = response.encodeURL(
+            request.getContextPath() + "/guest/dashboard");
 %>
 
 <!DOCTYPE html>
@@ -141,6 +143,8 @@
 
 <body>
 <main>
+    <p><a href="<%= escapeHtml(dashboardUrl) %>">&larr; Back to Dashboard</a></p>
+
     <h1>Edit Profile</h1>
     <p class="description">
         Update your contact details below. Name and email are required.
