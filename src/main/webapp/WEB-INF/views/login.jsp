@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Hotel Reservation System - Login</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
     <h2>Hotel Reservation System Login</h2>
