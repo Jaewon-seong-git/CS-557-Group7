@@ -17,6 +17,7 @@
 <html>
 <head>
   <title>Guest Directory</title>
+  <link rel="stylesheet" href="<%= ctx %>/css/style.css">
 </head>
 <body>
   <h1>Guest Directory</h1>
