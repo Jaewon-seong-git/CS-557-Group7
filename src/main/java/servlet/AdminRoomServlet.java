@@ -25,6 +25,12 @@ public class AdminRoomServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String action = request.getParameter("action");
+        //For roomTypes 
+        try {
+            request.setAttribute("roomTypes", roomDAO.getAllRoomTypes());
+        } catch (SQLException e) {
+            request.setAttribute("error", "Could not load room types.");
+        }
 
         if ("new".equals(action)) {
             request.getRequestDispatcher(FORM_JSP).forward(request, response);
@@ -158,10 +164,12 @@ public class AdminRoomServlet extends HttpServlet {
     private void showList(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         try {
-            request.setAttribute("rooms", roomDAO.findAllRooms());
+            request.setAttribute("rooms", roomDAO.findAllRooms()); //put list
+            request.setAttribute("roomTypes", roomDAO.getAllRoomTypes()); //roomTypes from mySQL 
+
         } catch (SQLException e) {
             request.setAttribute("error", "Could not load rooms.");
         }
-        request.getRequestDispatcher(LIST_JSP).forward(request, response);
+        request.getRequestDispatcher(LIST_JSP).forward(request, response); //send list
     }
 }

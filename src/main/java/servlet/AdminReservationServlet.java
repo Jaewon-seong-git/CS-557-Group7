@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import util.InputValidator;
 
@@ -34,6 +35,7 @@ public class AdminReservationServlet extends HttpServlet {
                 case "approve" -> approve(request);
                 case "override" -> override(request);
                 case "expire" -> expire();
+                case "refund" -> refund(request);
                 default -> throw new IllegalArgumentException("Unknown action.");
             };
             request.setAttribute("message", result);
@@ -60,6 +62,19 @@ public class AdminReservationServlet extends HttpServlet {
             throw new IllegalArgumentException("Reservation not found.");
         }
         return "Reservation #" + id + " set to " + status.toUpperCase() + ".";
+    }
+    private String refund(HttpServletRequest req) throws SQLException {
+        long id = requireId(req);
+        BigDecimal amount;
+        try {
+            amount = new BigDecimal(req.getParameter("refundAmount").trim());
+        } catch (NumberFormatException | NullPointerException e) {
+            throw new IllegalArgumentException("Refund amount must be a number.");
+        }
+        if (!reservationDAO.adminOverridePayment(id, amount)) {
+            throw new IllegalArgumentException("No payment found for this reservation.");
+        }
+        return "Reservation #" + id + " refund set to $" + amount + ".";
     }
 
     private String expire() throws SQLException {

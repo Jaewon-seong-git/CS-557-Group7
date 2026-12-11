@@ -10,6 +10,7 @@
 <%
     String ctx = request.getContextPath();
     RoomDAO.RoomRow room = (RoomDAO.RoomRow) request.getAttribute("room"); // null = adding
+    java.util.List<RoomDAO.RoomTypeRow> roomTypes = (java.util.List<RoomDAO.RoomTypeRow>) request.getAttribute("roomTypes");
     String error = (String) request.getAttribute("error");
     boolean editing = (room != null);
     long typeId = editing ? room.typeId() : 0;
@@ -18,6 +19,7 @@
 <html>
 <head>
   <title><%= editing ? "Edit Room" : "Add Room" %></title>
+  <link rel="stylesheet" href="<%= ctx %>/css/style.css">
 </head>
 <body>
   <h1><%= editing ? "Edit Room" : "Add Room" %></h1>
@@ -38,10 +40,11 @@
     <p>
       Type:
       <select name="typeId">
-        <%-- PLACEHOLDER: IDs match seed.sql order --%>
-        <option value="1" <%= typeId == 1 ? "selected" : "" %>>Standard</option>
-        <option value="2" <%= typeId == 2 ? "selected" : "" %>>Deluxe</option>
-        <option value="3" <%= typeId == 3 ? "selected" : "" %>>Suite</option>
+      <% if (roomTypes != null) {
+          for (RoomDAO.RoomTypeRow t : roomTypes) { %>
+        <option value="<%= t.typeId() %>" <%= typeId == t.typeId() ? "selected" : "" %>><%= h(t.name()) %></option>
+      <%   }
+      } %>
       </select>
     </p>
     <p>

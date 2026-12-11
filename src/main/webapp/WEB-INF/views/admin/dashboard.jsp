@@ -4,6 +4,7 @@
 <html>
 <head>
   <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="<%= ctx %>/css/style.css">
 </head>
 <body>
   <h1>Admin Dashboard</h1>

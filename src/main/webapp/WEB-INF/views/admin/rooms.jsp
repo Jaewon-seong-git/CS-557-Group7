@@ -10,7 +10,8 @@
 %>
 <%
     String ctx = request.getContextPath();
-    List<RoomDAO.RoomRow> rooms = (List<RoomDAO.RoomRow>) request.getAttribute("rooms");
+    List<RoomDAO.RoomRow> rooms = (List<RoomDAO.RoomRow>) request.getAttribute("rooms"); 
+    List<RoomDAO.RoomTypeRow> roomTypes = (List<RoomDAO.RoomTypeRow>) request.getAttribute("roomTypes");
     String error = (String) request.getAttribute("error");
     String message = (String) request.getAttribute("message");
 %>
@@ -18,6 +19,7 @@
 <html>
 <head>
   <title>Rooms</title>
+  <link rel="stylesheet" href="<%= ctx %>/css/style.css">
 </head>
 <body>
   <h1>Rooms</h1>
@@ -55,12 +57,13 @@
 
   <h2>Update room type price</h2>
   <form method="post" action="<%= ctx %>/admin/room-types/price">
-    <select name="typeId">
-      <%-- PLACEHOLDER: IDs match seed.sql order; replace with DB list if a RoomType DAO is added --%>
-      <option value="1">Standard</option>
-      <option value="2">Deluxe</option>
-      <option value="3">Suite</option>
-    </select>
+   <select name="typeId">
+  <% if (roomTypes != null) {                      // skip if loading failed, else one run per room
+      for (RoomDAO.RoomTypeRow t : roomTypes) { %> 
+    <option value="<%= t.typeId() %>"><%= h(t.name()) %></option>
+  <%   }
+    } %>
+</select>
     <input type="number" name="pricePerNight" step="0.01" min="0" required>
     <button type="submit">Update price</button>
   </form>

@@ -19,6 +19,7 @@
 <html>
 <head>
   <title>Reservations</title>
+  <link rel="stylesheet" href="<%= ctx %>/css/style.css">
 </head>
 <body>
   <h1>Reservations</h1>
@@ -34,7 +35,7 @@
   <table border="1">
     <tr>
       <th>#</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th>
-      <th>Total</th><th>Status</th><th>Approve</th><th>Override status</th>
+      <th>Total</th><th>Status</th><th>Approve</th><th>Override status</th><th>Refund</th>
     </tr>
     <% if (reservations != null) {
          for (ReservationDAO.AdminReservationRow r : reservations) { %>
@@ -65,6 +66,14 @@
               <% } %>
             </select>
             <button type="submit">Set</button>
+          </form>
+        </td>
+        <td>
+          <form method="post" action="<%= ctx %>/admin/reservations">
+            <input type="hidden" name="action" value="refund">
+            <input type="hidden" name="reservationId" value="<%= r.reservationId() %>">
+            <input type="number" name="refundAmount" step="0.01" min="0" required>
+            <button type="submit">Refund</button>
           </form>
         </td>
       </tr>
